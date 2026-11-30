@@ -15,9 +15,10 @@ EaseAbroad is an AI trip planner covering 400+ curated cities. Plan day-by-day t
 - Site: https://easeabroad.app/
 - Web app: https://easeabroad.app/app/
 - Google Play: https://play.google.com/store/apps/details?id=app.easeabroad
+- App Store: https://apps.apple.com/app/id6839731087
 - Support: support@easeabroad.app
 - Privacy: https://easeabroad.app/privacy/
 - Terms: https://easeabroad.app/terms/
 - Delete account: https://easeabroad.app/delete-account/
 
-Available on Android (Google Play) and the web.
+Available on iOS (App Store), Android (Google Play), and the web.
