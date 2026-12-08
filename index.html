@@ -13,6 +13,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- PostHog Analytics -->
+<script>
+(function(w,d){
+  var s=d.createElement('script');s.async=true;
+  s.src='https://us-assets.i.posthog.com/static/array.js';
+  s.onload=function(){
+    if(!w.posthog||typeof w.posthog.init!=='function')return;
+    w.posthog.init('phc_teiPEELaKeeBJ7YPgRQuK28EaC7An7y9HhTGLevo3QTr',{
+      api_host:'https://us.i.posthog.com',
+      person_profiles:'identified_only',
+      capture_pageview:true,
+      capture_pageleave:true
+    });
+    w.posthog.register({app_surface:'landing'});
+  };
+  d.head.appendChild(s);
+})(window,document);
+</script>
+<!-- End PostHog Analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>EaseAbroad · AI Trip Planner, Live Events, Audio Tours &amp; Agency Gifting</title>
@@ -42,8 +61,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="theme-color" content="#0D1322" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/style.css?v=12">
-<link rel="stylesheet" href="/landing.css?v=12">
+<link rel="stylesheet" href="/style.css?v=13">
+<link rel="stylesheet" href="/landing.css?v=13">
 <script>if(window.navigator.standalone){document.documentElement.classList.add('ios-standalone');}</script>
 <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8155761-724e-4732-8401-726bf42618a71.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
 <script type="application/ld+json">
@@ -408,6 +427,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
   function openAgencyModal() {
+    if (window.posthog && typeof window.posthog.capture === 'function') {
+      window.posthog.capture('landing_cta_click', { target: 'agency_modal' });
+    }
     const modal = document.getElementById('agency-modal');
     if (modal) modal.style.display = 'flex';
   }
@@ -447,6 +469,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             event_label: payload.clientVolume || 'standard'
           });
         }
+        if (window.posthog && typeof window.posthog.capture === 'function') {
+          window.posthog.capture('agency_lead_submitted', {
+            client_volume: payload.clientVolume || 'standard'
+          });
+        }
         msg.textContent = '✅ ' + (data.message || 'Thank you! Your agency inquiry has been submitted.');
         msg.style.background = 'rgba(16, 185, 129, 0.15)';
         msg.style.border = '1px solid #10b981';
@@ -479,6 +506,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Close modal when clicking outside backdrop
   document.getElementById('agency-modal')?.addEventListener('click', function(e) {
     if (e.target === this) closeAgencyModal();
+  });
+  document.addEventListener('click', function(ev) {
+    var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!link || !window.posthog || typeof window.posthog.capture !== 'function') return;
+    var href = link.getAttribute('href') || '';
+    var target = null;
+    if (href === '/app/' || href.indexOf('/app/?') === 0) target = 'web_app';
+    else if (href.indexOf('play.google.com') !== -1) target = 'google_play';
+    else if (href.indexOf('apps.apple.com') !== -1) target = 'app_store';
+    if (target) {
+      window.posthog.capture('landing_cta_click', {
+        target: target,
+        label: (link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 80)
+      });
+    }
   });
 </script>
 </body>
